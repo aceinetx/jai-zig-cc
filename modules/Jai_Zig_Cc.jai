@@ -58,6 +58,9 @@ jai_zig_cc_handle_message :: (message: *Message, w: Workspace, zig_cc_options: Z
                 if it == "/lib/crt1.o"  continue;
                 if it == "/lib/crti.o"  continue;
                 if it == "/lib/crtn.o"  continue;
+                if it == "/lib64/crt1.o"  continue;
+                if it == "/lib64/crti.o"  continue;
+                if it == "/lib64/crtn.o"  continue;
                 array_add(*cmd, it);
             }
 
