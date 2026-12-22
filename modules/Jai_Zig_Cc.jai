@@ -48,12 +48,18 @@ jai_zig_cc_handle_message :: (message: *Message, w: Workspace, zig_cc_options: Z
             array_add(*cmd, target);
 
             if options.os_target == .WINDOWS {
+                array_add(*cmd, "-lhid");
+                array_add(*cmd, "-lkernel32");
+                array_add(*cmd, "-lopengl32");
+                array_add(*cmd, "-lgdi32");
+                array_add(*cmd, "-lshell32");
+                array_add(*cmd, "-luser32");
                 array_add(*cmd, "-ldbghelp");
             }
 
             array_add(*cmd, tprint("-o%", options.output_executable_name));
 
-            for phase.compiler_generated_object_files array_add(*cmd, it);
+            for phase.compiler_generated_object_files  array_add(*cmd, it);
             for phase.support_object_files {
                 if it == "/lib/crt1.o"  continue;
                 if it == "/lib/crti.o"  continue;
@@ -81,6 +87,18 @@ jai_zig_cc_handle_message :: (message: *Message, w: Workspace, zig_cc_options: Z
             for zig_cc_options.additional_files {
                 array_add(*cmd, it);
             }
+
+            array_add(*cmd, "-Wl,--start-group");
+            if options.os_target != .WINDOWS {
+                for phase.system_libraries {
+                    array_add(*cmd, it);
+                }
+            }
+
+            for phase.user_libraries {
+                array_add(*cmd, it);
+            }
+            array_add(*cmd, "-Wl,--end-group");
 
             array_add(*cmd, "modules/Jai_Zig_Cc.c");
 

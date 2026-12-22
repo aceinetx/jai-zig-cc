@@ -5,7 +5,7 @@ build :: () {
     options := get_build_options(w);
     options.output_executable_name = "main";
     options.cpu_target = .X64;
-    options.os_target = .LINUX;
+    options.os_target = .WINDOWS;
     set_build_options(options, w);
     jai_zig_cc_setup_options(w);
 
